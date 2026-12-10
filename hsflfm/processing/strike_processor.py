@@ -110,7 +110,10 @@ class StrikeProcessor:
 
         self.pixel_size_mm = self.system.calib_manager.pixel_size * 1e3
 
-    def get_flow_vectors(self):
+    # average_frames is not typically used 
+    # only included in order to test ground truth videos with averaged frames 
+    # to simulate motion blur 
+    def get_flow_vectors(self, average_frames=None, *args, **kwargs):
         settings = self.flow_settings.copy()
         filter_sigma = settings.pop("filter_sigma")
 
@@ -123,6 +126,20 @@ class StrikeProcessor:
         self.num_frames = len(videos[0])
         for key, item in videos.items():
             videos[key] = np.mean(item, axis=-1)
+
+        if average_frames is not None:
+            videos_temp = {}
+            for key, item in videos.items():
+                num_frames = item.shape[0]
+                averaged = np.mean(
+                    item[: (num_frames // average_frames) * average_frames].reshape(
+                        -1, average_frames, *item.shape[1:]
+                    ),
+                    axis=1,
+                )
+                videos_temp[key] = averaged
+            videos = videos_temp
+
         unfiltered_flow_vectors = get_flow_vectors(videos, self.match_points, settings)
         self.result_info["unfiltered_flow_vectors"] = unfiltered_flow_vectors
 
