@@ -30,7 +30,7 @@ The saddle region trajectories are cached in `grid_8_3_trajectories.json` in the
 peak_velocity ~ peak_displacement + (1 | specimen_number)
 ```
 
-The model is fit with maximum likelihood (not REML) using `statsmodels`, and the marginal and conditional R<sup>2</sup> values are computed following Nakagawa & Schielzeth (2013). The plot shows each strike colored by specimen, the mean for each specimen sized by its number of strikes, and the fixed-effect regression line. It is saved as `displacement.pdf`.
+The model is fit with maximum likelihood (not REML) using `statsmodels`, and the marginal and conditional R<sup>2</sup> values are computed following Nakagawa & Schielzeth (2013). The plot shows each strike colored by specimen, the mean for each specimen sized by its number of strikes, and the fixed-effect regression line.
 
 `statsmodels` is not included in the `hsflfm_cpu` environment. Install it with `pip install statsmodels` (or `conda install statsmodels`) before running the notebook.
 

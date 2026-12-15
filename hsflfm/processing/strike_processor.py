@@ -13,6 +13,7 @@ from hsflfm.util import MetadataManager, load_split_video, get_timestamp
 from hsflfm.calibration import FLF_System
 from hsflfm.analysis import get_strike_center, sort_by_camera
 
+import copy
 import numpy as np
 import torch
 from scipy.ndimage import gaussian_filter1d
@@ -68,10 +69,20 @@ class StrikeProcessor:
     def __init__(
         self,
         alignment_results,
-        flow_settings={},
-        regression_settings={},
-        global_movement_settings={},
+        flow_settings=None,
+        regression_settings=None,
+        global_movement_settings=None,
     ):
+        # copy the settings so that changes made while processing one strike
+        # (e.g. an adjusted loss threshold) do not carry over to other strikes
+        # or modify the caller's dictionaries
+        flow_settings = copy.deepcopy(flow_settings) if flow_settings else {}
+        regression_settings = (
+            copy.deepcopy(regression_settings) if regression_settings else {}
+        )
+        global_movement_settings = (
+            copy.deepcopy(global_movement_settings) if global_movement_settings else {}
+        )
 
         self.result_info = alignment_results
         self.data_manager = MetadataManager(self.result_info["specimen_number"])
@@ -85,17 +96,17 @@ class StrikeProcessor:
         self.regression_settings = regression_settings
         for key, item in default_regression_settings.items():
             if key not in self.regression_settings:
-                self.regression_settings[key] = item
+                self.regression_settings[key] = copy.deepcopy(item)
 
         self.global_movement_settings = global_movement_settings
         for key, item in default_global_movement_settings.items():
             if key not in self.global_movement_settings:
-                self.global_movement_settings[key] = item
+                self.global_movement_settings[key] = copy.deepcopy(item)
 
         self.flow_settings = flow_settings
         for key, item in default_flow_settings.items():
             if key not in self.flow_settings:
-                self.flow_settings[key] = item
+                self.flow_settings[key] = copy.deepcopy(item)
 
         # these will fill in later
         self.all_iteration_losses = None
@@ -287,12 +298,12 @@ class StrikeProcessor:
         # Step 2: determine which points have low enough loss to be used
         # we are using flow loss from the top two cameras
         loss_threshold = self.global_movement_settings["gm_loss_sq_threshold"]
-        # this is just to compute the loss we want... could mvoe elsewhere
+        # this is just to compute the loss we want... could move elsewhere
         flow_diff_sq = (self.all_flow_predictions - self.flow_vectors) ** 2
         strike_center = get_strike_center(self.all_displacements[:, :, 2])
         half_distance = 12
         start_frame = max(0, strike_center - half_distance)
-        end_frame = max(flow_diff_sq.shape[-1], strike_center + half_distance)
+        end_frame = min(flow_diff_sq.shape[-1], strike_center + half_distance)
         flow_diff_sq = flow_diff_sq[:, :, start_frame:end_frame]
         _, flow_diff_sq_sorted = sort_by_camera(flow_diff_sq, treat_individually=False)
         flow_diff_sq_top = flow_diff_sq_sorted[:, :2]
@@ -302,11 +313,22 @@ class StrikeProcessor:
 
         # if less than half the points are good, we adjust the threshold
         # to use half the points
-        if np.count_nonzero(self.low_loss_points) < len(self.low_loss_points) / 2:
+        num_passing = np.count_nonzero(self.low_loss_points)
+        if num_passing < len(self.low_loss_points) / 2:
+            original_threshold = loss_threshold
             self.global_movement_settings["gm_loss_sq_threshold"] = float(
                 torch.median(self.result_info["threshold_loss"])
             )
+            loss_threshold = self.global_movement_settings["gm_loss_sq_threshold"]
             self.low_loss_points = flow_diff_sq_top <= loss_threshold
+            print(
+                f"Specimen {self.result_info.get('specimen_number')}, "
+                f"strike {self.result_info.get('strike_number')}: only "
+                f"{num_passing}/{len(self.low_loss_points)} points passed the "
+                f"global movement loss threshold ({original_threshold:.3g}). "
+                f"Threshold adjusted to {loss_threshold:.3g}; "
+                f"{np.count_nonzero(self.low_loss_points)} points will be used."
+            )
 
         self.error_metric = flow_diff_sq_top
 
