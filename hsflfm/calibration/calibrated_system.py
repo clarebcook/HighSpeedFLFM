@@ -9,7 +9,11 @@ from .vertices_organizing_functions import get_vertices_matrices
 class FLF_System:
 
     def __init__(self, calibration_filename):
-        self.calib_manager = CalibrationInfoManager(calibration_filename)
+        # read only: setting a property on the manager would otherwise
+        # immediately overwrite the calibration file
+        self.calib_manager = CalibrationInfoManager(
+            calibration_filename, allow_save=False
+        )
 
         # these can be computed and filled in as needed
         # keys will be camera numbers
