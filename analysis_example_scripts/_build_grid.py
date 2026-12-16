@@ -19,7 +19,6 @@ outline = np.load(outline_filename)
 
 def build_grid(y_count=7, analyzer=None, show=True,
                show_numbers=True):
-    y_count = 7
     x_count = int(y_count * (xmax - xmin) / (ymax - ymin))
 
     y_bounds = np.linspace(ymin, ymax + 1, y_count + 1) 
