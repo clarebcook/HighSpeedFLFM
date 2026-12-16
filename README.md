@@ -21,7 +21,7 @@ We recommend running this code using a conda environment. The repository and env
 1. Clone repository
 
 ```
-git clone git@github.com:clarebcook/FiLMScope.git
+git clone git@github.com:clarebcook/HighSpeedFLFM.git
 cd HighSpeedFLFM
 ```
 
@@ -46,7 +46,7 @@ The data should be downloaded and placed in a folder within the user's directory
 We will add additional information here on how to organize future datasets for use with this repository. 
 
 ## Navigating repository
-This folder contains three subfolders of user-friendly scripts: 'calibration_scripts', 'processing_scripts', and 'analysis_scripts'. Each folder contains an individual README describing how to use the scripts. The underlying code package is inside the 'hsflfm' subfolder. When using our released dataset, the scripts in each subfolder are independent. For new datasets, calibration must be performed first, followed by processing and then analysis. 
+This folder contains three subfolders of user-friendly scripts: 'calibration_scripts', 'processing_scripts', and 'analysis_example_scripts'. Each folder contains an individual README describing how to use the scripts. The underlying code package is inside the 'hsflfm' subfolder. When using our released dataset, the scripts in each subfolder are independent. For new datasets, calibration must be performed first, followed by processing and then analysis. 
 
 'calibration_scripts' contains the necessary code for establishing the stereo relationship between the perspective views and only needs to be performed once for a given hardware setup (in practice, calibration was performed each day the device was used, to account for potential movement). 'processing_scripts' outputs the 3D motion vectors for tracked points, and 'analysis_scripts' contains example visualizations and analysis of the 3D results, including re-creating figures from our ULTRA-SDV manuscript. 
 
