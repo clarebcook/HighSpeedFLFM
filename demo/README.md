@@ -24,7 +24,13 @@ home_directory = (Path(__file__).resolve().parents[1] / "demo" / "demo_data").as
 - A video frame with arrows showing the 3D displacement of each point
 - An interactive 3D model of the ant head, showing the z displacement of each point
 
-Importing the package can take around 20 seconds the first time, and processing takes a few seconds on a typical desktop computer. 
+## Expected run time
+
+The full notebook should take less than 1 minute to run on a typical desktop computer, without a GPU: 
+
+- Importing the package: about 10-20 seconds, and possibly longer the first time
+- Processing the video: about 2 seconds
+- Displaying the results: a few seconds
 
 ## Contents
 
