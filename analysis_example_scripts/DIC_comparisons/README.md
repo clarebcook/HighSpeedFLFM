@@ -1,6 +1,6 @@
 # DIC Comparisons
 
-Scripts comparing our optical flow tracking (SDV) with 2D digital image correlation (DIC), recreating supplemental figures 9 and 10.
+Scripts comparing our optical flow tracking (SDV) with 2D digital image correlation (DIC), recreating supplemental figures 5 and 6.
 
 DIC was performed with [SUN-DIC](https://github.com/gventer/SUN-DIC) on a single perspective view (camera 2) of each strike video. Both of SUN-DIC's reference strategies were tested: "Absolute", where each frame is compared to the first frame, and "Relative", where each frame is compared to the previous frame. For each strike, the DIC region of interest tightly bounds the pre-selected optical flow points, and the DIC grid spacing equals the mean nearest-neighbor distance between those points. Each optical flow point is then compared with the nearest DIC grid point. Both methods were run over a range of window (subset) sizes, and the processing time was recorded.
 
@@ -9,8 +9,8 @@ DIC was performed with [SUN-DIC](https://github.com/gventer/SUN-DIC) on a single
 | Specimen | Strike | Frame rate | In paper |
 | --- | --- | --- | --- |
 | `20240507_OB_1` | 5 | 100 kHz | |
-| `20240507_OB_2` | 7 | 100 kHz | Used in Figure S9 |
-| `20251031_OB_2` | 9 | 200 kHz | Used in Figure S10 |
+| `20240507_OB_2` | 7 | 100 kHz | Used in Figure S5 |
+| `20251031_OB_2` | 9 | 200 kHz | Used in Figure S6 |
 | `20251031_OB_2` | 10 | 200 kHz | |
 
 ## Contents

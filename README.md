@@ -64,6 +64,23 @@ This should be the folder that directly contains `data`, `results`, and `microCT
 
 We will add additional information here on how to organize future datasets for use with this repository. 
 
+## Reproducing the results in the manuscript
+
+The quantitative results in the manuscript are printed by the notebooks in `analysis_example_scripts`. After downloading the data and setting up the config file (see above), run the notebook listed for each result: 
+
+| Results | Notebook in `analysis_example_scripts` |
+|---|---|
+| Number of strikes and ants, strike types, tracked points, and points discarded by the error threshold | `dataset_summary.ipynb` |
+| Optical specifications (Table 1) | `optical_specifications.ipynb` |
+| Spatial response (Figures 5 and 6) | `condensed_results.ipynb` |
+| Comparison of strike types (Figures S8 and S9) | `mandible_direction_comp.ipynb` |
+| Temporal response: velocity, acceleration, and jerk (Figures 7 and S10) | `temporal_response.ipynb` |
+| Relationship between peak displacement and peak velocity (Figure 7C) | `Figure_7C_statistics/fit_displacement_velocity_model.ipynb` |
+| Precision from the ground truth tests (Figure S3) | `ground_truth_tests/display_figure_S3.ipynb` |
+| Comparison to DIC (Figures S5 and S6) | `DIC_comparisons/display_DIC_comparison.ipynb` |
+
+**`analysis_example_scripts/README.md` lists each individual result, its value, and where it is printed.**
+
 ## Navigating repository
 In addition to the demo, this folder contains three subfolders of user-friendly scripts: 'calibration_scripts', 'processing_scripts', and 'analysis_example_scripts'. Each folder contains an individual README describing how to use the scripts. The underlying code package is inside the 'hsflfm' subfolder. When using our released dataset, the scripts in each subfolder are independent. For new datasets, calibration must be performed first, followed by processing and then analysis. 
 
