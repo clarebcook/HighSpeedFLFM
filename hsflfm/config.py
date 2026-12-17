@@ -12,3 +12,7 @@ home_directory = (Path(__file__).resolve().parents[1] / "demo" / "demo_data").as
 
 data_folder = home_directory + '/data'
 metadata_filename = "data/metadata.csv" # name of the filename within the home directory 
+
+# values for ground truth testing (see analysis_example_scripts/ground_truth_tests/README.md): 
+# data_folder = home_directory + '/ground_truth_tests' 
+# metadata_filename = "ground_truth_tests/metadata_ground_truth.csv" # name of the filename within the home directory 
