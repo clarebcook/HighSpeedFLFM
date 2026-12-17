@@ -39,7 +39,7 @@ Two notebooks need an extra step:
 | Strikes of each type | simultaneous 15.2%, left first 26.7%, right first 26.4%, left only 21.9%, right only 9.7% | `dataset_summary.ipynb` | Strike type table |
 | Strikes involving the left mandible | 297 strikes, 26 ants | `dataset_summary.ipynb` | Below the strike type table |
 | Strikes in the megahertz dataset (Figure S7) | 8 at 1,000,000 fps, 3 at 200,000 fps | `dataset_summary.ipynb` | "Megahertz dataset" |
-| Points tracked per strike | 43 on average, 24–61 | `dataset_summary.ipynb` | "Tracked points and error threshold" |
+| Points tracked per ant | 24–61 per ant | `dataset_summary.ipynb` | "Tracked points and error threshold" |
 | Points discarded by the error threshold | 17.7% | `dataset_summary.ipynb` | "Tracked points and error threshold" |
 | Videos with a raised error threshold | 34 of 329, raised to 0.0015–0.0074 pixels<sup>2</sup> | `dataset_summary.ipynb` | Last cell |
 
