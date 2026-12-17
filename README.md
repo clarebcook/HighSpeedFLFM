@@ -35,21 +35,40 @@ conda develop .
 
 Note that ``conda-build`` must be installed in the base environment to use the ``develop`` command. The full installation should be fast, within a couple minutes depending on connection strength. 
 
+## Demo
+
+After setting up the environment, run `demo/demo.ipynb`. It processes a short example video, checks the output against the expected results, and displays the 3D displacements. **No data needs to be downloaded.** `hsflfm/config.py` points to the demo data by default, so it only needs to be edited if it was previously changed to point to downloaded data. See `demo/README.md` for instructions, the expected output, and run time. 
+
 ## Downloading Data 
+This is only needed to run the scripts outside of the demo. 
+
 Our full dataset of trap-jaw ant snapping videos will be available prior to the publication of our manuscript. A partial dataset is temporarily available on Google Drive: 
 https://drive.google.com/drive/folders/1ugZwc9GC4XBzgeqevQwpPMVN0A26MxRv?usp=drive_link
 
 The partial dataset contains the processed 3D deformation results for all trap-jaw ant snapping videos mentioned in the manuscript, micro-CT scans needed for certain display and analysis scripts, and select raw videos needed to run the example processing scripts.  
 
-The data should be downloaded and placed in a folder within the user's directory. **`home_directory` in `hsflfm/config.py` must then be set to this folder to successfully run the code.**
+### Setting up the config file for the full dataset
+
+By default, `home_directory` in `hsflfm/config.py` points to the small demo dataset in this repository. **It must be changed to use the downloaded data:**
+
+1. Download the data and place it in a folder on your computer. 
+2. In `hsflfm/config.py`, replace the line that sets `home_directory` with the path to that folder:
+
+```python
+home_directory = "C:/path/to/downloaded_data"
+```
+
+3. Restart any notebooks that are already open, so that they use the new path. 
+
+This should be the folder that directly contains `data`, `results`, and `microCT_scan_files`. Use forward slashes (`/`) in the path, including on Windows. To run the demo again later, change `home_directory` back to the default (see `demo/README.md`). 
 
 We will add additional information here on how to organize future datasets for use with this repository. 
 
 ## Navigating repository
-This folder contains three subfolders of user-friendly scripts: 'calibration_scripts', 'processing_scripts', and 'analysis_example_scripts'. Each folder contains an individual README describing how to use the scripts. The underlying code package is inside the 'hsflfm' subfolder. When using our released dataset, the scripts in each subfolder are independent. For new datasets, calibration must be performed first, followed by processing and then analysis. 
+In addition to the demo, this folder contains three subfolders of user-friendly scripts: 'calibration_scripts', 'processing_scripts', and 'analysis_example_scripts'. Each folder contains an individual README describing how to use the scripts. The underlying code package is inside the 'hsflfm' subfolder. When using our released dataset, the scripts in each subfolder are independent. For new datasets, calibration must be performed first, followed by processing and then analysis. 
 
 'calibration_scripts' contains the necessary code for establishing the stereo relationship between the perspective views and only needs to be performed once for a given hardware setup (in practice, calibration was performed each day the device was used, to account for potential movement). 'processing_scripts' outputs the 3D motion vectors for tracked points, and 'analysis_example_scripts' contains example visualizations and analysis of the 3D results, including re-creating figures from our ULTRA-SDV manuscript. 
 
-> **Suggested demo:** We recommend running 'processing_scripts/process_from_pre_alignment.ipynb' to assess processing speed, and the .ipynb files in 'analysis_example_scripts' to view results. These scripts can be run in any order. 
+> **After the demo:** With the full dataset downloaded, we recommend running 'processing_scripts/process_from_pre_alignment.ipynb' to assess processing speed, and the .ipynb files in 'analysis_example_scripts' to view results. These scripts can be run in any order. 
 
 
