@@ -74,11 +74,11 @@ The experimental values in Table 1 are from the calibration for the ground truth
 | --- | --- | --- | --- |
 | Strikes and ants in Figure 7, and the strikes excluded | 271 strikes, 25 ants, 3–25 strikes per ant (8 and 18 strikes excluded) | `temporal_response.ipynb` | "Values reported in the manuscript" |
 | Peak velocity | 0.34 ± 0.16 m/s | `temporal_response.ipynb` | "Values reported in the manuscript" |
-| Peak positive and negative acceleration | (1.24 ± 0.59) × 10<sup>4</sup> and (−1.22 ± 0.56) × 10<sup>4</sup> m/s<sup>2</sup> | `temporal_response.ipynb` | "Values reported in the manuscript" |
+| Peak positive and negative acceleration | (1.24 ± 0.59) × 10<sup>4</sup> and (−1.23 ± 0.56) × 10<sup>4</sup> m/s<sup>2</sup> | `temporal_response.ipynb` | "Values reported in the manuscript" |
 | First positive and negative jerk peaks | (5.7 ± 2.5) × 10<sup>8</sup> and (−1.0 ± 0.49) × 10<sup>9</sup> m/s<sup>3</sup> | `temporal_response.ipynb` | "Values reported in the manuscript" |
-| Strikes in the normalized plots (Figure 7, B, D, and E) | 212 strikes | `temporal_response.ipynb` | "Normalized peak values", with `normalize_this = True` (the default) |
+| Strikes in the normalized plots (Figure 7, B, D, and E) | 213 strikes | `temporal_response.ipynb` | "Normalized peak values", with `normalize_this = True` (the default) |
 | Strikes and ants in each region (Figure S10) | genal spring 271 (25 ants), anterior 220 (22), dorsal 194 (21), posterior 249 (23) | `temporal_response.ipynb` | Region table |
-| Strikes and ants in each region, normalized (Figure S10) | genal spring 212 (24 ants), anterior 178 (21), dorsal 105 (19), posterior 93 (20) | `temporal_response.ipynb` | Region table |
+| Strikes and ants in each region, normalized (Figure S10) | genal spring 213 (24 ants), anterior 178 (21), dorsal 105 (19), posterior 93 (20) | `temporal_response.ipynb` | Region table |
 | Peak velocity vs. peak displacement (Figure 7C) | slope 0.0235 ± 0.0006 m/s per µm, 95% CI 0.0223–0.0247, *z* = 38.0, *P* < 0.001 | `Figure_7C_statistics/fit_displacement_velocity_model.ipynb` | Below the model summary |
 | Marginal and conditional R<sup>2</sup> (Figure 7C) | 0.88 and 0.93 | `Figure_7C_statistics/fit_displacement_velocity_model.ipynb` | Below the model summary |
 | Strikes with no peak within the window (Figure 7C) | 3 strikes | `Figure_7C_statistics/generate_displacement_velocity_data.ipynb` | "Strikes with no local maximum" |
