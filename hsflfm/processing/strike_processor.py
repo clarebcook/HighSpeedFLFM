@@ -131,8 +131,9 @@ class StrikeProcessor:
         video_filename = self.data_manager.video_filename(
             self.result_info["strike_number"]
         )
+        # extra arguments (e.g. max_frames, framewise_downsample) go to the video loader
         videos = load_split_video(
-            video_filename, self.data_manager.calibration_filename
+            video_filename, self.data_manager.calibration_filename, *args, **kwargs
         )
         self.num_frames = len(videos[0])
         for key, item in videos.items():
